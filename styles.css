@@ -1,0 +1,162 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+/* СІТКА */
+.grid-container {
+  display: grid;
+  min-height: 100vh;
+  width: 100%;
+  grid-template-columns: 1fr 0.2fr 1fr 0.2fr 1fr 0.2fr 1fr;
+  grid-template-rows: auto max-content 1fr auto;
+  gap: 0;
+  background: #cfe2f3;
+  box-sizing: border-box;
+}
+
+/* ЗАГАЛЬНИЙ СТИЛЬ БЛОКІВ */
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 15px;
+  border: 1px solid black;
+  background: white;
+  min-height: 100px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  box-sizing: border-box;
+}
+
+/* --- ШАПКА (.b1) --- */
+.b1 {
+  grid-column: 1 / 8; 
+  grid-row: 1 / 2;
+  background: #b6d7a8;
+  
+  display: flex !important;
+  flex-direction: column !important; 
+  justify-content: center !important; /* Центруємо внутрішню смужку по вертикалі */
+  
+  padding: 0 20px !important;
+  min-height: 80px;
+  
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* --- КОЛОНКИ --- */
+.b2 { 
+  grid-column: 1 / 2; grid-row: 2 / 4; background: #fce5cd; margin-right: 5px; 
+}
+.b2 .image {
+  max-width: 100%; height: auto; margin: 10px 0; border: 1px solid #999;
+}
+
+.b3 { grid-column: 3 / 4; grid-row: 2 / 4; background: #d9ead3; margin-right: 5px; }
+.b4 { grid-column: 5 / 8; grid-row: 2 / 3; background: #ffe599; align-self: start; }
+.b5 { grid-column: 5 / 6; grid-row: 3 / 4; background: #fff; margin-right: 5px; }
+.b6 { grid-column: 7 / 8; grid-row: 3 / 4; background: #d9ead3; }
+
+/* --- ПІДВАЛ (.b7) --- */
+.b7 {
+  grid-column: 1 / 8; 
+  grid-row: 4 / 5;
+  background: #cfe2f3;
+
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important; 
+  align-items: center !important;
+  
+  min-height: 100px; 
+  padding: 0 20px !important;  
+}
+
+.b7 div, .b7 h3 { margin: 0 !important; font-weight: bold; }
+
+/* --- ПОСИЛАННЯ --- */
+nav a {
+  text-decoration: none; color: black; font-weight: bold;
+}
+nav a:hover {
+  text-decoration: underline; color: #555;
+}
+.site-nav a, .layout-nav a { margin: 0 5px; }
+
+/* =========================================
+   МОБІЛЬНА ВЕРСІЯ (АДАПТИВНІСТЬ)
+   Вимога КП №3: Комфортне використання на смартфоні
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    /* 1. Перетворюємо Grid-контейнер на вертикальний стовпчик */
+    .grid-container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px; /* Відступи між блоками */
+        padding: 10px;
+        min-height: auto; /* Висота залежить від контенту */
+        height: auto;
+    }
+
+    /* 2. Скидаємо Grid-позиціювання для всіх блоків */
+    .b1, .b2, .b3, .b4, .b5, .b6, .b7 {
+        grid-column: auto !important;
+        grid-row: auto !important;
+        width: 100% !important; /* Розтягуємо на всю ширину */
+        margin: 0 !important;
+        box-sizing: border-box;
+    }
+
+    /* 3. Адаптація ШАПКИ (.b1) */
+    /* Оскільки в HTML є інлайн-стилі (position: absolute), мусимо їх перебити через !important */
+    
+    .b1 {
+        padding: 20px !important;
+        height: auto !important;
+    }
+
+    /* Внутрішній контейнер шапки робимо вертикальним */
+    .b1 > div {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 15px;
+    }
+
+    /* Заголовок ставимо по центру і прибираємо абсолютне позиціювання */
+    .b1 h3 {
+        position: static !important; 
+        margin-bottom: 5px !important;
+        text-align: center;
+    }
+
+    /* Навігацію центруємо і дозволяємо переноситись */
+    .b1 nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px !important;
+    }
+    
+    /* Приховуємо вертикальну риску роздільника в меню, бо на мобільному вона зайва */
+    .b1 nav > div[style*="border-left"] {
+        display: none;
+    }
+
+    /* 4. Адаптація ПІДВАЛУ (.b7) */
+    .b7 {
+        flex-direction: column !important;
+        gap: 10px;
+        text-align: center;
+        padding: 20px !important;
+        height: auto !important;
+        min-height: auto !important;
+    }
+}
